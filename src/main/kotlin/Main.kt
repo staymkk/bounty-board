@@ -1,16 +1,40 @@
 package org.example
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-fun main() {
-    val name = "Kotlin"
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    println("Hello, " + name + "!")
+const val HERO_NAME = "Madrigal"
 
-    for (i in 1..5) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        println("i = $i")
+fun main() {
+    println("The hero announces her presence to the world")
+
+    println(HERO_NAME)
+    var playerLevel = 4
+    println(playerLevel)
+
+    val hasBefriendedBarbarians = true
+    val hasAngredBarbarians = false
+    val playerClass = "paladin"
+    if (playerLevel == 1) {
+        println("Meet Mr.Bubbles in the land of soft things")
+    } else if (playerLevel <= 5){
+        // Проверить возможность дипломатического решения
+        val canTalkToBarbarians = !hasAngredBarbarians &&
+            (hasBefriendedBarbarians || playerClass == "barbarian")
+        if(canTalkToBarbarians){
+        println("Convince the barbarians to call off their invasion")
+        } else {
+            println("Save the town from the barbarian invasions")
+        }
+    } else if (playerLevel == 6){
+        println("Locate the enchanted sword")
+    } else if (playerLevel == 7){
+        println("Recover the long-lost artifact of creation")
+    } else if (playerLevel == 8){
+        println("Defeat Nogartse, bringer of death and eater of worlds")
+    } else {
+        println("There are no quests right now")
     }
+    println("Time passes...")
+    println("The hero return from her quest")
+
+    playerLevel += 1
+    println(playerLevel)
 }
